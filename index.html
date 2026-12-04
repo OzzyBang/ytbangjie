@@ -38,6 +38,8 @@ body{font-family:Arial,sans-serif;margin:0;background:#0a0a12;color:#fff}
 .btn-wa{display:block;background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:14px;text-decoration:none;font-weight:bold;margin-top:15px}
 .btn-wa2{display:block;background:#111;color:#fff;text-align:center;padding:12px;border-radius:14px;text-decoration:none;font-weight:bold;margin-top:10px}
 footer{text-align:center;color:#888;font-size:13px;padding:20px}
+.btn-musik{position:fixed;bottom:15px;right:15px;z-index:999;background:#a855f7;color:#fff;border:none;width:55px;height:55px;border-radius:50%;font-size:22px;box-shadow:0 4px 15px rgba(0,0,0,.5);cursor:pointer}
+.btn-musik.mati{background:#ef4444}
 </style>
 </head>
 <body>
@@ -122,11 +124,20 @@ Contoh: Collab 1 grub isi 10 orang berarti 10K + jasa edit HD total 20K</div>
 </div>
 </div>
 <footer>© 2026 yt bang jie Store - @ytbangjie Aman,Berkualitas,Terpercaya✅</footer>
+<audio id="musik" loop src="djhiding.mp3"></audio>
+<button id="btnMusik" class="btn-musik" onclick="mainMusik()">🎵</button>
 <script>
 function bukaPopup(){document.getElementById('popup').style.display='block'}
 function tutupPopup(){document.getElementById('popup').style.display='none'}
 function cari(){let v=document.getElementById('cari').value.toLowerCase();document.querySelectorAll('.card').forEach(i=>{i.style.display=i.innerText.toLowerCase().includes(v)?'block':'none'})}
 function filter(k,btn){document.querySelectorAll('.kat button').forEach(b=>b.classList.remove('aktif'));btn.classList.add('aktif');document.querySelectorAll('.card').forEach(i=>{i.style.display=(k==='semua'||i.classList.contains(k))?'block':'none'})}
+let lagiMain=false;
+function mainMusik(){
+  let m=document.getElementById('musik');
+  let b=document.getElementById('btnMusik');
+  if(!lagiMain){m.play();b.innerHTML='⏸️';b.classList.add('mati');lagiMain=true}
+  else{m.pause();b.innerHTML='🎵';b.classList.remove('mati');lagiMain=false}
+}
 </script>
 </body>
 </html>
