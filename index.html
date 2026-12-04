@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> YT BANG JIE - @ytbangjie</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#0a0a12;color:#fff}
+.top{background:url('https://i.ibb.co.com/60WZG2b7/quality-restoration-20261125175112480.png') center/cover no-repeat;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:25px 15px;text-align:center;position:relative}
+.top::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.1))}
+.top>*{position:relative;z-index:2}
+.top img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 20px #a855f7}
+.top h1{margin:10px 0 5px;font-size:26px;text-shadow:0 2px 10px #000}
+.top p{color:#ddd;margin:0;font-size:14px}
+.search{max-width:700px;margin:15px auto;padding:0 15px}
+.search input{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#1a1a2a;color:#fff;font-size:15px}
+.kat{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 15px}
+.kat button{padding:9px 15px;border:none;border-radius:20px;background:#1f1f2e;color:#fff;font-weight:bold;cursor:pointer}
+.kat button.aktif{background:#a855f7;color:#fff}
+.grid{max-width:700px;margin:auto;padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{background:#1a1a2a;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.4);text-decoration:none;color:#fff;display:block;cursor:pointer}
+.card img{width:100%;height:140px;object-fit:cover;display:block}
+.card .isi{padding:11px}
+.card b{font-size:14px;display:block;line-height:1.3}
+.card small{color:#aaa;font-size:12px}
+.harga{margin-top:8px;display:flex;justify-content:space-between;align-items:center}
+.harga span{color:#4ade80;font-weight:bold;font-size:14px}
+.harga i{background:#a855f7;color:#fff;font-style:normal;font-size:12px;padding:5px 10px;border-radius:20px}
+.judul{max-width:700px;margin:15px auto 0;padding:0 15px;font-weight:bold;font-size:17px}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;z-index:99;overflow-y:auto;padding:20px 12px;color:#111}
+.popup-box{background:#fff;max-width:550px;margin:auto;border-radius:18px;padding:20px;position:relative}
+.popup-box h2{margin:0 0 5px}
+.popup-box h3{margin-top:18px;background:#f2f2f2;padding:8px;border-radius:8px;font-size:15px}
+.tutup{position:absolute;right:15px;top:10px;border:none;background:#111;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+.list-harga{background:#f9f9f9;padding:12px;border-radius:12px;line-height:1.7;font-size:14px;white-space:pre-line}
+.btn-wa{display:block;background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:14px;text-decoration:none;font-weight:bold;margin-top:15px}
+.btn-wa2{display:block;background:#111;color:#fff;text-align:center;padding:12px;border-radius:14px;text-decoration:none;font-weight:bold;margin-top:10px}
+footer{text-align:center;color:#888;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+
+<div class="top">
+<img src="https://i.ibb.co.com/60WZG2b7/quality-restoration-20261125175112480.png">
+<h1>MASJIE STORE</h1>
+<p>@ytbangjie - Semua Link & Jasa Ada Di Sini 👇</p>
+</div>
+
+<div class="search"><input id="cari" placeholder="Cari... misal: edit, tiktok, guild" onkeyup="cari()"></div>
+
+<div class="kat">
+<button class="aktif" onclick="filter('semua',this)">Semua</button>
+<button onclick="filter('sosmed',this)">Media Sosial</button>
+<button onclick="filter('jasa',this)">Jasa Edit</button>
+<button onclick="filter('guild',this)">Guild</button>
+<button onclick="filter('premium',this)">Premium</button>
+</div>
+
+<div class="judul">📱 Media Sosialku</div>
+<div class="grid">
+<a class="card sosmed" href="https://www.tiktok.com/@ytbangjie?_r=1&_t=ZS-9BwP0cFOhlN"><img src="https://i.ibb.co.com/60WZG2b7/quality-restoration-20261125175112480.png"><div class="isi"><b>TikTok</b><small>@ytbangjie</small><div class="harga"><span>Follow</span><i>Buka ↗</i></div></div></a>
+<a class="card sosmed" href="https://youtube.com/@ytbangjie?si=2QPLhUnPqqzNYtCN"><img src="https://i.ibb.co.com/60WZG2b7/quality-restoration-20261125175112480.png"><div class="isi"><b>YouTube</b><small>@ytbangjie</small><div class="harga"><span>Subscribe</span><i>Buka ↗</i></div></div></a>
+<a class="card sosmed" href="https://instagram.com/masjie.storee"><img src="https://i.ibb.co.com/60WZG2b7/quality-restoration-20261125175112480.png"><div class="isi"><b>Instagram</b><small>@masjie.storee</small><div class="harga"><span>Follow</span><i>Buka ↗</i></div></div></a>
+<a class="card sosmed" href="https://wa.me/6283854319021"><img src="https://i.ibb.co.com/60WZG2b7/quality-restoration-20261125175112480.png"><div class="isi"><b>WhatsApp</b><small>0838-5431-9021</small><div class="harga"><span>Online</span><i>Chat</i></div></div></a>
+</div>
+
+<div class="judul">🎬 Jasa Edit</div>
+<div class="grid">
+<div class="card jasa" onclick="bukaPopup()"><img src="https://i.ibb.co.com/1J8PNBT4/IMG-2887.jpg"><div class="isi"><b>LIST PAID EDIT By @ytbangjie</b><small>Klik untuk lihat semua harga</small><div class="harga"><span>Mulai 1K</span><i>Lihat Harga</i></div></div></div>
+<div class="card jasa" onclick="bukaPopup()"><img src="https://i.ibb.co.com/1J8PNBT4/IMG-2887.jpg"><div class="isi"><b>GABUNGAN VIDEO (Collab)</b><small>Klik untuk lihat harga collab</small><div class="harga"><span>Mulai 10K</span><i>Lihat Harga</i></div></div></div>
+</div>
+
+<div class="judul">🎮 Guild / Komunitas</div>
+<div class="grid">
+<a class="card guild" href="https://docs.google.com/forms/d/e/1FAIpQLScDZEi5o_UbLkhbg2rXLAiD4Xw4YThwSRhKLOW3tmNYp2wjgg/viewform"><img src="https://i.ibb.co.com/qLRBkNfH/COLLEB-BER-9.png"><div class="isi"><b>Join Guild YT</b><small>Isi Form Pendaftaran</small><div class="harga"><span>Gratis</span><i>Join ↗</i></div></div></a>
+<a class="card guild" href="https://discord.gg/6GSwU55nm"><img src="https://i.ibb.co.com/qLRBkNfH/COLLEB-BER-9.png"><div class="isi"><b>Discord YT Channel</b><small>Mabar & Ngobrol Bareng</small><div class="harga"><span>Gratis</span><i>Join ↗</i></div></div></a>
+</div>
+
+<div class="judul">⭐ AM Premium Free 1 Tahun</div>
+<div class="grid">
+<a class="card premium" href="https://durz-omega.vercel.app"><img src="https://i.ibb.co.com/dsn2BDxk/IMG-2888.jpg"><div class="isi"><b>AM PREM JIE X MAZE</b><small>AM Premium Free 1 Tahun - Klik untuk klaim</small><div class="harga"><span>FREE 1 Tahun</span><i>Klaim ↗</i></div></div></a>
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+<button class="tutup" onclick="tutupPopup()">X</button>
+<h2>LIST PAID EDIT By @ytbangjie</h2>
+<p style="color:#777;font-size:13px">Klik order di bawah kalau mau pesan</p>
+<h3>🎬 PAID EDIT JJ</h3>
+<div class="list-harga">SOLO : 9K - 10K [Tergantung Konsep]
+DUO BIASA : 10K - 13K
+TRIO : 13K - 15K [Tergantung Konsep]
+Squad Lobby 4 : 14K [Tergantung Konsep]
+Squad Lobby 5 : 17K
+Catatan: Durasi lebih dari 40 Detik Beda Harga</div>
+<h3>📸 HD PICT / SS AN FOTO FF</h3>
+<div class="list-harga">Catatan: TERGANTUNG REQUEST, BISA BLUR BG & SUDAH PAKAI CC PRIVATE BEBAS REQUEST TERANG GELAP
+- 1 FOTO 1K
+- 2 FOTO 2K
+- 3 FOTO 4K
+- 5 FOTO 5K
+> HARGA SETERUSNYA SESUAI HARGA DI ATAS</div>
+<h3>✨ GABUNGAN VIDEO (Collab)</h3>
+<div class="list-harga">✨ GABUNGAN 2 : 10K
+✨ GABUNGAN 3 : 15K
+✨ GABUNGAN 4 : 20K
+✨ GABUNGAN 5 : 25K
+✨ GABUNGAN 6 : 30K
+✨ GABUNGAN 9 : 35K
+Collab JJ nya + HD 10K
+Per 1 orang 1K
+Contoh: Collab 1 grub isi 10 orang berarti 10K + jasa edit HD total 20K</div>
+<h3>📖 NOTE !</h3>
+<div class="list-harga">> GRAFIK WAJIB ULTRA / MAX RATA KANAN SUPAYA HD WAKTU PEMROSESAN
+> KIRIM KONSEP / PRESET JELASKAN SUPAYA TIDAK TERJADI KESALAHAN
+> SUDAH FULL HD, BEBAS PILIH CC EFEK + HD SW & TINGKAT KE HD ANNYA
+> TIDAK MENERIMA NGUTANG [KECUALI YANG UDAH BERLANGGANAN DIPERBOLEHKAN]
+> KIRIM BAHAN - ATUR KONSEP - PROSES - PAYMENT SEBELUM VID TERKIRIM - DONE
+> 1. WAJIB BAWA PRESET SENDIRI!!
+> 2. PRESET DICARIIN ADMIN +2K
+> 3. ORDER WAJIB SABAR SESUAI ANTRIAN
+> SKIP ANTRI +2K
+> NGEYEL GA SABAR? NGESPAM? SUNG CANCEL</div>
+<a class="btn-wa" href="https://wa.me/6283854319021?text=Halo%20kak,%20mau%20order%20PAID%20EDIT">💬 ORDER VIA WA - 0838 5431 9021</a>
+<a class="btn-wa2" href="#" onclick="tutupPopup()">Tutup</a>
+</div>
+</div>
+
+<footer>© 2026 Masjie Store - @ytbangjie</footer>
+<script>
+function bukaPopup(){document.getElementById('popup').style.display='block'}
+function tutupPopup(){document.getElementById('popup').style.display='none'}
+function cari(){let v=document.getElementById('cari').value.toLowerCase();document.querySelectorAll('.card').forEach(i=>{i.style.display=i.innerText.toLowerCase().includes(v)?'block':'none'})}
+function filter(k,btn){document.querySelectorAll('.kat button').forEach(b=>b.classList.remove('aktif'));btn.classList.add('aktif');document.querySelectorAll('.card').forEach(i=>{i.style.display=(k==='semua'||i.classList.contains(k))?'block':'none'})}
+</script>
+</body>
+</html>
