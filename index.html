@@ -17,8 +17,10 @@ body{font-family:Arial,sans-serif;margin:0;background:#0a0a12;color:#fff}
 .search{max-width:700px;margin:15px auto;padding:0 15px}
 .search input{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#1a1a2a;color:#fff;font-size:15px}
 .bar-musik{max-width:700px;margin:0 auto;padding:0 15px}
-.bar-musik button{width:100%;padding:13px;border:none;border-radius:12px;background:#a855f7;color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
-.bar-musik button.mati{background:#ef4444}
+.bar-musik .judul-musik{font-weight:bold;font-size:15px;margin-bottom:8px}
+.list-musik{display:flex;gap:8px;flex-wrap:wrap}
+.list-musik button{flex:1 1 30%;padding:12px 5px;border:none;border-radius:12px;background:#1f1f2e;color:#fff;font-weight:bold;font-size:12px;cursor:pointer}
+.list-musik button.main{background:#ef4444}
 .kat{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:15px}
 .kat button{padding:9px 15px;border:none;border-radius:20px;background:#1f1f2e;color:#fff;font-weight:bold;cursor:pointer}
 .kat button.aktif{background:#a855f7;color:#fff}
@@ -51,7 +53,19 @@ footer{text-align:center;color:#888;font-size:13px;padding:20px}
 <p>@ytbangjie - Semua Link & Jasa edit dll,Ada Di Sini 👇</p>
 </div>
 <div class="search"><input id="cari" placeholder="Cari... misal: edit, tiktok, guild" onkeyup="cari()"></div>
-<div class="bar-musik"><button id="btnMusik" onclick="mainMusik()">🎵 PLAY MUSIK - DJ HIDING</button></div>
+<div class="bar-musik">
+<div class="judul-musik">🎵 Pilih Musik (Klik buat Play / Klik lagi buat Mati):</div>
+<div class="list-musik">
+<button onclick="pilihMusik(0,this)">🎵 Hala Haiding</button>
+<button onclick="pilihMusik(1,this)">🎵 Rela Demi Cinta</button>
+<button onclick="pilihMusik(2,this)">🎵 Amnesia</button>
+<button onclick="pilihMusik(3,this)">🎵 Bosan Goyanganmu</button>
+<button onclick="pilihMusik(4,this)">🎵 Maafkanlah Reza</button>
+<button onclick="pilihMusik(5,this)">🎵 Pandanglah Aku</button>
+<button onclick="pilihMusik(6,this)">🎵 Tresno Endah</button>
+<button onclick="pilihMusik(7,this)">🎵 Kelingan Mantan</button>
+</div>
+</div>
 <div class="kat">
 <button class="aktif" onclick="filter('semua',this)">Semua</button>
 <button onclick="filter('sosmed',this)">Media Sosial</button>
@@ -126,18 +140,20 @@ Contoh: Collab 1 grub isi 10 orang berarti 10K + jasa edit HD total 20K</div>
 </div>
 </div>
 <footer>© 2026 yt bang jie Store - @ytbangjie Aman,Berkualitas,Terpercaya✅</footer>
-<audio id="musik" loop src="djhiding.mp3"></audio>
+<audio id="musik" loop></audio>
 <script>
 function bukaPopup(){document.getElementById('popup').style.display='block'}
 function tutupPopup(){document.getElementById('popup').style.display='none'}
 function cari(){let v=document.getElementById('cari').value.toLowerCase();document.querySelectorAll('.card').forEach(i=>{i.style.display=i.innerText.toLowerCase().includes(v)?'block':'none'})}
 function filter(k,btn){document.querySelectorAll('.kat button').forEach(b=>b.classList.remove('aktif'));btn.classList.add('aktif');document.querySelectorAll('.card').forEach(i=>{i.style.display=(k==='semua'||i.classList.contains(k))?'block':'none'})}
-let lagiMain=false;
-function mainMusik(){
+let daftarLagu=['Dj Hala Haiding.mp3','Dj Rela Demi Cinta.mp3','Dj amnesia.mp3','Dj bosan goyanganmu.mp3','Dj maafkanlah reza-re.mp3','Dj pandanglah aku.mp3','Tresno endah.mp3','dj kelingan mantan.mp3'];
+let laguAktif=-1;
+function pilihMusik(i,btn){
   let m=document.getElementById('musik');
-  let b=document.getElementById('btnMusik');
-  if(!lagiMain){m.play();b.innerHTML='⏸️ MATIIN MUSIK - DJ HIDING';b.classList.add('mati');lagiMain=true}
-  else{m.pause();b.innerHTML='🎵 PLAY MUSIK - DJ HIDING';b.classList.remove('mati');lagiMain=false}
+  let namaAsli=btn.innerText;
+  document.querySelectorAll('.list-musik button').forEach(b=>{b.classList.remove('main'); if(b.innerText.includes('⏸️')) b.innerText=b.innerText.replace('⏸️ ','🎵 ')});
+  if(laguAktif===i){m.pause();laguAktif=-1;btn.innerText=namaAsli.replace('⏸️ ','🎵 ');return}
+  m.src=daftarLagu[i];m.play();laguAktif=i;btn.classList.add('main');btn.innerText='⏸️ '+namaAsli.replace('🎵 ','');
 }
 </script>
 </body>
