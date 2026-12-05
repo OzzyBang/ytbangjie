@@ -17,13 +17,17 @@ body{font-family:Arial,sans-serif;margin:0;background:#0a0a12;color:#fff}
 .search{max-width:700px;margin:15px auto;padding:0 15px}
 .search input{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#1a1a2a;color:#fff;font-size:15px}
 .bar-musik{max-width:700px;margin:0 auto;padding:0 15px}
-.bar-musik .judul-musik{font-weight:bold;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.list-musik{display:flex;gap:8px;flex-wrap:wrap}
-.list-musik button{flex:1 1 30%;padding:12px 5px;border:none;border-radius:12px;background:#1f1f2e;color:#fff;font-weight:bold;font-size:12px;cursor:pointer}
-.list-musik button.main{background:#ef4444}
-.musik-box{background:#1a1a2a;border-radius:14px;overflow:hidden}
-.musik-box .judul-musik{padding:12px;cursor:pointer;margin:0}
-.musik-box .list-musik{padding:0 12px 12px}
+.musik-box{margin-top:10px}
+.musik-box .judul-musik{background:#ff6a00;color:#111;padding:16px 12px;border-radius:12px;font-weight:bold;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.musik-box .list-musik{padding:12px 0 0 22px;display:flex;flex-direction:column;gap:14px}
+.list-musik button{background:#0d0d0d;border:2px solid #00bfff;border-radius:8px;padding:0;height:56px;display:flex;align-items:center;cursor:pointer;position:relative;box-shadow:0 0 10px rgba(0,191,255,.4);overflow:visible}
+.list-musik button .nomor{width:52px;height:52px;flex-shrink:0;margin-left:-24px;background:#111;border:2px solid #00bfff;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px #00bfff}
+.list-musik button .nomor i{width:38px;height:38px;background:linear-gradient(135deg,#00d4ff,#0077ff);display:flex;align-items:center;justify-content:center;transform:rotate(0deg);font-style:normal;color:#fff;font-weight:bold;font-size:22px}
+.list-musik button .nomor i b{transform:rotate(-45deg);display:block}
+.list-musik button .nama{flex:1;text-align:center;color:#3b5bff;font-weight:bold;font-size:18px;padding:0 10px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-musik button.main{border-color:#ff3b00;box-shadow:0 0 14px rgba(255,59,0,.7)}
+.list-musik button.main .nomor{border-color:#ff3b00;box-shadow:0 0 10px #ff3b00}
+.list-musik button.main .nama{color:#fff}
 .panah{margin-left:auto;font-size:12px;transition:.3s}
 .judul-musik.buka .panah{transform:rotate(180deg)}
 .kat{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:15px}
@@ -62,32 +66,32 @@ footer{text-align:center;color:#888;font-size:13px;padding:20px}
 <div class="musik-box">
 <div class="judul-musik" onclick="toggleMusik('musikPendek',this)"><img src="https://i.ibb.co.com/fVZmFYJZ/IMG-3077.png" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;object-fit:cover"> 1. Musik Durasi Pendek <span class="panah">▼</span></div>
 <div class="list-musik" id="musikPendek" style="display:none">
-<button onclick="pilihMusik(0,this)">1. Hala Haiding</button>
-<button onclick="pilihMusik(1,this)">2. Rela Demi Cinta</button>
-<button onclick="pilihMusik(2,this)">3. Amnesia</button>
-<button onclick="pilihMusik(3,this)">4. Bosan Goyanganmu</button>
+<button onclick="pilihMusik(0,this)"><span class="nomor"><i><b>1</b></i></span><span class="nama">Dj Hala Haiding</span></button>
+<button onclick="pilihMusik(1,this)"><span class="nomor"><i><b>2</b></i></span><span class="nama">Dj Rela Demi Cinta</span></button>
+<button onclick="pilihMusik(2,this)"><span class="nomor"><i><b>3</b></i></span><span class="nama">Dj Amnesia</span></button>
+<button onclick="pilihMusik(3,this)"><span class="nomor"><i><b>4</b></i></span><span class="nama">Dj Bosan Goyanganmu</span></button>
 </div>
 </div>
-<div class="musik-box" style="margin-top:10px">
+<div class="musik-box">
 <div class="judul-musik" onclick="toggleMusik('musikPanjang',this)"><img src="https://i.ibb.co.com/fVZmFYJZ/IMG-3077.png" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;object-fit:cover"> 2. Musik Durasi Panjang <span class="panah">▼</span></div>
 <div class="list-musik" id="musikPanjang" style="display:none">
-<button onclick="pilihMusik(4,this)">5. Maafkanlah Reza</button>
-<button onclick="pilihMusik(5,this)">6. Pandanglah Aku</button>
-<button onclick="pilihMusik(6,this)">7. Tresno Endah</button>
-<button onclick="pilihMusik(7,this)">8. Kelingan Mantan</button>
-<button onclick="pilihMusik(8,this)">9. Penceraian Lara Adella</button>
-<button onclick="pilihMusik(9,this)">10. DJ Lintang Ati</button>
-<button onclick="pilihMusik(10,this)">11. Dj TALINING ASMORO</button>
-<button onclick="pilihMusik(11,this)">12. Oplosan - DJiamputh</button>
-<button onclick="pilihMusik(12,this)">13. Cinta Tak Terpisahkan</button>
-<button onclick="pilihMusik(13,this)">14. Den Bansaik 2024</button>
-<button onclick="pilihMusik(14,this)">15. Hislerin BBHC</button>
-<button onclick="pilihMusik(15,this)">16. Mojang Priangan</button>
-<button onclick="pilihMusik(16,this)">17. Full FYP TIK TOK</button>
-<button onclick="pilihMusik(17,this)">18. Lilakne Lungamu</button>
-<button onclick="pilihMusik(18,this)">19. Rasa Ini Yang Tertinggal 2022</button>
-<button onclick="pilihMusik(19,this)">20. Ngangen Viral TikTok</button>
-<button onclick="pilihMusik(20,this)">21. Dystintcx BBHC</button>
+<button onclick="pilihMusik(4,this)"><span class="nomor"><i><b>5</b></i></span><span class="nama">Dj Maafkanlah Reza</span></button>
+<button onclick="pilihMusik(5,this)"><span class="nomor"><i><b>6</b></i></span><span class="nama">Dj Pandanglah Aku</span></button>
+<button onclick="pilihMusik(6,this)"><span class="nomor"><i><b>7</b></i></span><span class="nama">Dj Tresno Endah</span></button>
+<button onclick="pilihMusik(7,this)"><span class="nomor"><i><b>8</b></i></span><span class="nama">Dj Kelingan Mantan</span></button>
+<button onclick="pilihMusik(8,this)"><span class="nomor"><i><b>9</b></i></span><span class="nama">Penceraian Lara Adella</span></button>
+<button onclick="pilihMusik(9,this)"><span class="nomor"><i><b>10</b></i></span><span class="nama">DJ Lintang Ati</span></button>
+<button onclick="pilihMusik(10,this)"><span class="nomor"><i><b>11</b></i></span><span class="nama">Dj TALINING ASMORO</span></button>
+<button onclick="pilihMusik(11,this)"><span class="nomor"><i><b>12</b></i></span><span class="nama">Oplosan - DJiamputh</span></button>
+<button onclick="pilihMusik(12,this)"><span class="nomor"><i><b>13</b></i></span><span class="nama">Dj Cinta Tak Terpisahkan</span></button>
+<button onclick="pilihMusik(13,this)"><span class="nomor"><i><b>14</b></i></span><span class="nama">DJ Den Bansaik 2024</span></button>
+<button onclick="pilihMusik(14,this)"><span class="nomor"><i><b>15</b></i></span><span class="nama">Hislerin BBHC</span></button>
+<button onclick="pilihMusik(15,this)"><span class="nomor"><i><b>16</b></i></span><span class="nama">Dj Mojang Priangan</span></button>
+<button onclick="pilihMusik(16,this)"><span class="nomor"><i><b>17</b></i></span><span class="nama">DJ Full FYP TIK TOK</span></button>
+<button onclick="pilihMusik(17,this)"><span class="nomor"><i><b>18</b></i></span><span class="nama">DJ Lilakne Lungamu</span></button>
+<button onclick="pilihMusik(18,this)"><span class="nomor"><i><b>19</b></i></span><span class="nama">Rasa Ini Yang Tertinggal 2022</span></button>
+<button onclick="pilihMusik(19,this)"><span class="nomor"><i><b>20</b></i></span><span class="nama">DJ Ngangen Viral TikTok</span></button>
+<button onclick="pilihMusik(20,this)"><span class="nomor"><i><b>21</b></i></span><span class="nama">DJ Dystintcx BBHC</span></button>
 </div>
 </div>
 </div>
@@ -179,10 +183,9 @@ let daftarLagu=['Dj Hala Haiding.mp3','Dj Rela Demi Cinta.mp3','Dj amnesia.mp3',
 let laguAktif=-1;
 function pilihMusik(i,btn){
   let m=document.getElementById('musik');
-  let namaAsli=btn.innerText.replace('⏸️ ','');
-  document.querySelectorAll('.list-musik button').forEach(b=>{b.classList.remove('main'); if(b.innerText.includes('⏸️')) b.innerText=b.innerText.replace('⏸️ ','')});
-  if(laguAktif===i){m.pause();laguAktif=-1;btn.innerText=namaAsli;return}
-  m.src=encodeURI(daftarLagu[i]);m.play();laguAktif=i;btn.classList.add('main');btn.innerText='⏸️ '+namaAsli;
+  document.querySelectorAll('.list-musik button').forEach(b=>b.classList.remove('main'));
+  if(laguAktif===i){m.pause();laguAktif=-1;return}
+  m.src=encodeURI(daftarLagu[i]);m.play();laguAktif=i;btn.classList.add('main');
 }
 function toggleMusik(id,el){
   let box=document.getElementById(id);
